@@ -1,5 +1,5 @@
 // The open-source repo for every day's code, and GitHub's mark to link to it with.
-export const REPO = "https://github.com/piyushbodaa/indian-spiders";
+export const REPO = "https://github.com/piyushbodaa/3d/tree/main/indian-spiders";
 
 export function GithubIcon({ size = 13 }: { size?: number }) {
   return (

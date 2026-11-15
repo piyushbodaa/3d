@@ -19,7 +19,7 @@ export function Gallery() {
         <motion.header className="cv-gallery-head" variants={inTurn(0.09, 0.05)} initial="hidden" animate="show">
           <motion.div className="cv-gallery-top" variants={rise}>
             <span className="cv-kicker">
-              <a href="https://www.piyushbodaa.com/3D" style={{ color: "inherit", textDecoration: "none" }}>
+              <a href="https://www.piyushbodaa.com/3d" style={{ color: "inherit", textDecoration: "none" }}>
                 PIYUSHBODAA.COM / 3D
               </a>{" "}
               · INDIAN ARACHNOLOGY · WEBGPU

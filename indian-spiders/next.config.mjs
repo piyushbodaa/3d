@@ -1,5 +1,5 @@
 const isProd = process.env.NODE_ENV === "production";
-const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? (isProd ? "/3D/indian-spiders" : "");
+const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? (isProd ? "/3d/indian-spiders" : "");
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
