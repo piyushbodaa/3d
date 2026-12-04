@@ -16,7 +16,7 @@ export function Gallery() {
   return (
     <TextMotion>
       <main className="cv-gallery">
-        <motion.header className="cv-gallery-head" variants={inTurn(0.09, 0.05)} initial="hidden" animate="show">
+        <motion.header className="cv-gallery-head" variants={inTurn(0.09, 0.05)} initial={false} animate="show">
           <motion.div className="cv-gallery-top" variants={rise}>
             <span className="cv-kicker">
               <a href="https://www.piyushbodaa.com/3d" style={{ color: "inherit", textDecoration: "none" }}>
@@ -37,7 +37,7 @@ export function Gallery() {
           </motion.p>
         </motion.header>
 
-        <motion.ol className="cv-grid" variants={inTurn(0.055, 0.22)} initial="hidden" animate="show">
+        <motion.ol className="cv-grid" variants={inTurn(0.055, 0.22)} initial={false} animate="show">
           {days.map((day) => {
             const open = day.live;
             const featured = day.day === promptDay;

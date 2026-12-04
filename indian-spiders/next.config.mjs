@@ -4,6 +4,7 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? (isProd ? "/3d/indian-spid
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   trailingSlash: false,
+  poweredByHeader: false,
   basePath: basePath || undefined,
   env: {
     NEXT_PUBLIC_BASE_PATH: basePath

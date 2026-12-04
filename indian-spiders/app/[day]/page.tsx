@@ -16,10 +16,28 @@ export async function generateMetadata({ params }: DayPageProps) {
 
   const title = `${String(day.day).padStart(2, "0")} ${day.species} (${day.commonName}) | Arachnida Indica`;
   const description = day.blurb;
+  const canonical = `/3d/indian-spiders/${slug}`;
+  const poster = `${BASE_PATH || "/3d/indian-spiders"}/posters/${slug}.jpg`;
   return {
     title,
     description,
-    openGraph: { title, description, images: day.live ? [`${BASE_PATH}/posters/${slug}.jpg`] : undefined }
+    alternates: { canonical },
+    openGraph: {
+      type: "website",
+      siteName: "Piyush Bodaa",
+      locale: "en_IN",
+      url: canonical,
+      title,
+      description,
+      images: day.live ? [{ url: poster, alt: `${day.species} — ${day.commonName}` }] : undefined
+    },
+    twitter: {
+      card: "summary_large_image",
+      creator: "@piyushbodaa",
+      title,
+      description,
+      images: day.live ? [poster] : undefined
+    }
   };
 }
 

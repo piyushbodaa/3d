@@ -39,7 +39,7 @@ export function Loader({ day, step }: { day: CodevemberDay; step: LoadStep }) {
             Arachnida Indica
           </Link>
         </header>
-        <motion.div variants={inTurn(0.08)} initial="hidden" animate="show" style={{ textAlign: "center" }}>
+        <motion.div variants={inTurn(0.08)} initial={false} animate="show" style={{ textAlign: "center" }}>
           <motion.p className="cv-title-day" variants={rise}>
             Specimen {String(day.day).padStart(2, "0")} · <em>{day.species}</em>
           </motion.p>
