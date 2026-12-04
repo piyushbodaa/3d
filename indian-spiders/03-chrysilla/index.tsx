@@ -481,12 +481,12 @@ const chrysilla: DayDefinition = {
   phonePills: ["courtship", "pounce", "light"],
   hint: "Grab and drag the glowing midge in 3D space to steer his binocular eyes and silk-tethered pounce—or switch to Courtship.",
   notes:
-    "Feared extinct for 150 years after 1879 until rediscovered alive in Wayanad Wildlife Sanctuary, Kerala, in 2018.",
+    "Feared extinct for 139 years after 1879 until rediscovered alive in Wayanad Wildlife Sanctuary, Kerala, in 2018.",
   overview: [
     {
       title: "Rediscovered Jewel of Wayanad",
       points: [
-        "Described in 1879 by O. Pickard-Cambridge and unseen for nearly a century and a half, Chrysilla volupe was rediscovered in 2018 by Indian researchers at Puthiyidom in Kerala's Wayanad Wildlife Sanctuary, simultaneously solving the mystery of its bronzed female with metallic turquoise 'eyebrow' scales.",
+        "Described in 1879 by O. Pickard-Cambridge and unseen for 139 years, Chrysilla volupe was rediscovered in 2018 by Indian researchers at Puthiyidom in Kerala's Wayanad Wildlife Sanctuary, simultaneously solving the mystery of its bronzed female with metallic turquoise 'eyebrow' scales.",
         "Like all jumping spiders (Salticidae), his pair of giant Anterior Median Eyes act as telephoto lenses with movable retinas, giving acute colour and depth perception, while lateral eyes provide 360° motion detection. Before leaping via sudden hydraulic hemolymph extension in legs III and IV, he anchors a silk dragline to the moss."
       ]
     },

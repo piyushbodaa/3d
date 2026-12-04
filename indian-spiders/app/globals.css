@@ -290,19 +290,32 @@ body {
   .cv-phone-pills {
     position: absolute;
     top: calc(max(16px, env(safe-area-inset-top)) + 44px);
-    right: max(20px, env(safe-area-inset-right));
-    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 60px);
+    left: max(16px, env(safe-area-inset-left));
+    right: max(16px, env(safe-area-inset-right));
     display: flex;
-    flex-direction: column;
-    /* Wrapped in reverse, so that a second column grows leftward: this is what lines the pills up on the right. */
-    flex-wrap: wrap-reverse;
-    align-items: flex-start;
-    align-content: flex-start;
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: center;
     gap: 6px;
-    pointer-events: none;
+    padding-right: 16px;
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+    pointer-events: auto;
+    -webkit-mask-image: linear-gradient(to right, #000 92%, transparent);
+    mask-image: linear-gradient(to right, #000 92%, transparent);
+  }
+
+  .cv-phone-pills::-webkit-scrollbar {
+    display: none;
   }
 
   .cv-phone-pills .cv-pill {
+    flex: none;
+    min-height: 30px;
+    min-width: 0;
+    padding: 0 11px;
+    font-size: 11px;
     pointer-events: auto;
     white-space: nowrap;
   }
@@ -887,7 +900,7 @@ body {
   color: var(--cv-dim);
 }
 
-@media (hover: none) {
+@media (max-width: 720px), (hover: none) {
   .cv-keys {
     display: none;
   }
@@ -1167,10 +1180,10 @@ a.cv-step:hover {
   }
 }
 
-/* A phone held sideways keeps the desktop panel, so its pills start below the panel's header, not behind it. */
-@media (min-width: 721px) and (hover: none) {
+/* A tablet or phone held sideways keeps the desktop panel on the right, so the pill strip stops before it. */
+@media (min-width: 721px) and (max-width: 900px), (min-width: 721px) and (hover: none) {
   .cv-phone-pills {
-    top: calc(max(16px, env(safe-area-inset-top)) + 100px);
+    right: calc(max(20px, env(safe-area-inset-right)) + 276px);
   }
 }
 
@@ -1209,19 +1222,25 @@ a.cv-step:hover {
   }
 
   .cv-title {
-    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 70px);
+    left: max(16px, env(safe-area-inset-left));
+    right: max(16px, env(safe-area-inset-right));
+    max-width: none;
+    bottom: calc(max(10px, env(safe-area-inset-bottom)) + 56px);
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.85);
   }
 
   .cv-credit {
-    right: max(14px, env(safe-area-inset-right));
-  }
-
-  .cv-hud:has(.cv-panel-open) .cv-credit {
     display: none;
   }
 
   .cv-title h1 {
-    font-size: clamp(64px, 19vw, 96px);
+    font-size: clamp(42px, 13vw, 76px);
+    margin: 2px 0 6px -2px;
+  }
+
+  .cv-hint {
+    font-size: 11px;
+    line-height: 1.4;
   }
 
   .cv-date {
@@ -1389,15 +1408,18 @@ a.cv-step:hover {
 .cv-card-image {
   position: absolute;
   inset: 0;
-  background-size: cover;
-  background-position: center;
   transition: transform 0.85s var(--cv-ease), filter 0.5s ease;
+}
+
+.cv-card-image img {
+  object-fit: cover;
 }
 
 .cv-card-image::after {
   content: "";
   position: absolute;
   inset: 0;
+  z-index: 1;
   background: linear-gradient(
     to bottom,
     rgba(8, 9, 12, 0.62) 0%,
@@ -1496,6 +1518,15 @@ a.cv-step:hover {
   -webkit-line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
+}
+
+.cv-card-cta {
+  margin-top: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--cv-accent);
 }
 
 .cv-frames {

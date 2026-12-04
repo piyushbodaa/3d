@@ -286,7 +286,7 @@ export function Hud({ day, hint, prompt, notes, overview, Overlay, settings, pho
   const [panelOpen, setPanelOpen] = useState(false);
   const [hidden, setHidden] = useState(false);
   const [touched, setTouched] = useState(false);
-  const [isTouch, setIsTouch] = useState(false);
+  const [isCompact, setIsCompact] = useState(false);
 
   const reachable = useMemo(() => days.filter((day) => day.live), []);
   const position = reachable.findIndex((item) => item.day === day.day);
@@ -294,12 +294,18 @@ export function Hud({ day, hint, prompt, notes, overview, Overlay, settings, pho
   const next = position >= 0 && position < reachable.length - 1 ? reachable[position + 1] : null;
 
   useEffect(() => {
-    setIsTouch(window.matchMedia("(pointer: coarse)").matches);
+    const mq = window.matchMedia("(pointer: coarse), (max-width: 720px)");
+    const syncCompact = () => setIsCompact(mq.matches);
+    syncCompact();
+    mq.addEventListener("change", syncCompact);
     // Roomy screens open with the settings showing, so people find them.
     setPanelOpen(window.innerWidth >= 1100);
     const dismiss = () => setTouched(true);
     window.addEventListener("pointerdown", dismiss, { once: true, capture: true });
-    return () => window.removeEventListener("pointerdown", dismiss, { capture: true });
+    return () => {
+      mq.removeEventListener("change", syncCompact);
+      window.removeEventListener("pointerdown", dismiss, { capture: true });
+    };
   }, []);
 
   useEffect(() => setTouched(false), [day]);
@@ -370,7 +376,7 @@ export function Hud({ day, hint, prompt, notes, overview, Overlay, settings, pho
           </motion.p>
           <div className="cv-title-row">
             <motion.h1 variants={riseBig}>{day.word}</motion.h1>
-            {isTouch ? null : (
+            {isCompact ? null : (
               <motion.div variants={fade}>
                 <FlyKeys />
               </motion.div>
@@ -380,7 +386,7 @@ export function Hud({ day, hint, prompt, notes, overview, Overlay, settings, pho
             <motion.div className="cv-hint-room" initial={false} animate={{ height: touched ? 0 : "auto", opacity: touched ? 0 : 1 }} transition={SETTLE}>
               <p className="cv-hint">
                 {hint ? <strong>{hint} </strong> : null}
-                <span className="cv-hint-controls">{isTouch ? "Drag to look, pinch to zoom." : "Drag to orbit, WASD to fly, scroll to zoom."}</span>
+                <span className="cv-hint-controls">{isCompact ? "Drag to orbit, pinch or scroll to zoom." : "Drag to orbit, WASD to fly, scroll to zoom."}</span>
               </p>
             </motion.div>
           </motion.div>

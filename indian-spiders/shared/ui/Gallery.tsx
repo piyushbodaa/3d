@@ -1,6 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
+import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { BASE_PATH, dayHref, days, daySlug, promptDayFor } from "../days";
@@ -31,9 +32,10 @@ export function Gallery() {
           </motion.div>
           <motion.h1 variants={riseBig}>Arachnida Indica</motion.h1>
           <motion.p variants={rise}>
-            Six iconic spiders of the Indian subcontinent—built from coxa to tarsal claw in real-time 3D. Pluck golden
-            monsoon silk, coax a sapphire tarantula from her Andhra teak hollow, guide a Wayanad jewel jumper&apos;s
-            dragline leap, or turn Western Ghats dusk into firefly night.
+            Six iconic spiders of the Indian subcontinent. Each card pairs a field-guide poster with a stylized
+            procedural 3D simulation built from geometric segments, live silk physics, and synthesised forest audio—pluck
+            golden monsoon silk, coax a sapphire tarantula from her Andhra teak hollow, or guide a Wayanad jewel
+            jumper&apos;s dragline leap.
           </motion.p>
         </motion.header>
 
@@ -45,11 +47,15 @@ export function Gallery() {
             const body = (
               <>
                 {day.live ? (
-                  <span
-                    className="cv-card-image"
-                    style={{ backgroundImage: `url(${BASE_PATH}/posters/${daySlug(day)}.jpg)` }}
-                    aria-hidden="true"
-                  />
+                  <span className="cv-card-image">
+                    <Image
+                      src={`${BASE_PATH}/posters/${daySlug(day)}.jpg`}
+                      alt={day.posterAlt}
+                      fill
+                      sizes="(max-width: 780px) 100vw, 420px"
+                      priority={day.day <= 2}
+                    />
+                  </span>
                 ) : null}
                 <div className="cv-card-top">
                   <span className="cv-card-number">
@@ -68,6 +74,7 @@ export function Gallery() {
                   <span className="cv-card-word">{day.word}</span>
                   <span className="cv-card-region">{day.region}</span>
                   <p className="cv-card-blurb">{day.blurb}</p>
+                  <span className="cv-card-cta">Open procedural 3D model →</span>
                 </div>
               </>
             );

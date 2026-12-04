@@ -12,6 +12,7 @@ export type CodevemberDay = {
   accent: string;
   live: boolean;
   blurb: string;
+  posterAlt: string;
 };
 
 export const days: CodevemberDay[] = [
@@ -27,7 +28,9 @@ export const days: CodevemberDay[] = [
     accent: "#4da3ff",
     live: true,
     blurb:
-      "Deep inside a hollowed teak trunk of Andhra Pradesh, the world's only metallic-blue tarantula waits behind an asymmetric funnel curtain. Brush the silk gently to coax her into the sunbeam—or pull hard to trigger her blazing yellow threat display."
+      "Deep inside a hollowed teak trunk of Andhra Pradesh, the only blue species in the Poecilotheria genus waits behind an asymmetric funnel curtain. Brush the silk gently to coax her into the sunbeam—or pull hard to trigger her blazing yellow threat display.",
+    posterAlt:
+      "Poecilotheria metallica, a bright metallic-blue tarantula with cream dorsal markings and yellow leg bands, perched at the mouth of a silk-lined tree hollow"
   },
   {
     day: 2,
@@ -41,7 +44,9 @@ export const days: CodevemberDay[] = [
     accent: "#ffd24c",
     live: true,
     blurb:
-      "An orb web beaded with morning dew and signed across the hub with four white zig-zag silk ribbons. Pluck a thread to bring her running, switch into UV pollinator vision, or tap the hub to trigger her high-speed anti-predator web-pumping blur."
+      "An orb web beaded with morning dew and signed across the hub with four white zig-zag silk ribbons. Pluck a thread to bring her running, switch into UV pollinator vision, or tap the hub to trigger her high-speed anti-predator web-pumping blur.",
+    posterAlt:
+      "Argiope anasuja, a yellow-and-black banded orb-weaver sitting head-down at the centre of a sunlit orb web signed with a white zig-zag X stabilimentum"
   },
   {
     day: 3,
@@ -50,12 +55,14 @@ export const days: CodevemberDay[] = [
     commonName: "Wayanad Resurrected Jewel Jumper",
     family: "Salticidae",
     region: "Wayanad Wildlife Sanctuary, Western Ghats (Kerala)",
-    status: "Rediscovered after 150 years",
+    status: "Rediscovered after 139 years",
     sizeMm: "5.5 mm body",
     accent: "#2ce6ff",
     live: true,
     blurb:
-      "Lost to science from 1879 until 2018, armoured in vermilion and turquoise structural scales. Drag a hovering midge in 3D space to watch his binocular eyes lock on and leap on a silk dragline—or trigger his Salticid semaphore courtship dance."
+      "Lost to science from 1879 until 2018, armoured in vermilion and turquoise structural scales. Drag a hovering midge in 3D space to watch his binocular eyes lock on and leap on a silk dragline—or trigger his Salticid semaphore courtship dance.",
+    posterAlt:
+      "Chrysilla volupe, a tiny jumping spider with vermilion and iridescent turquoise scales and purple legs standing on wet green forest moss"
   },
   {
     day: 4,
@@ -69,7 +76,9 @@ export const days: CodevemberDay[] = [
     accent: "#dfa05b",
     live: true,
     blurb:
-      "In the sacred Kans groves of Karnataka, a tiny orb-weaver tucks its legs by day so its bent, leaf-veined abdomen disappears among dry foliage. Rustle the curled leaves to spot her, then slide dusk into firefly night to watch her unfurl and spin."
+      "In the sacred Kans groves of Karnataka, a tiny orb-weaver tucks its legs by day so its bent, leaf-veined abdomen disappears among dry foliage. Rustle the curled leaves to spot her, then slide dusk into firefly night to watch her unfurl and spin.",
+    posterAlt:
+      "Eriovixia gryffindori, a small brown orb-weaver whose curved, pointed abdomen mimics the dry curled leaf it rests on against a dusk forest backdrop"
   },
   {
     day: 5,
@@ -83,7 +92,9 @@ export const days: CodevemberDay[] = [
     accent: "#a9c48c",
     live: true,
     blurb:
-      "Pressed wafer-flat against lichen-crusted teak bark, betrayed only by twin spinneret tails nearly as long as her abdomen. Tap the trunk or guide a wandering bark-ant across her tripwires and she whirls 360° in a blur of silk ribbons."
+      "Pressed wafer-flat against lichen-crusted teak bark, betrayed only by twin spinneret tails nearly as long as her abdomen. Tap the trunk or guide a wandering bark-ant across her tripwires and she whirls 360° in a blur of silk ribbons.",
+    posterAlt:
+      "Hersilia savignyi, a mottled grey-brown bark spider flattened against lichen-covered tree bark with long outstretched legs and twin spinneret tails"
   },
   {
     day: 6,
@@ -97,7 +108,9 @@ export const days: CodevemberDay[] = [
     accent: "#f2b830",
     live: true,
     blurb:
-      "A colossal wheel of 24-karat golden silk swaying in the Southwest Monsoon. At the high hub hangs the giant striped female; near the upper frame waits the tiny crimson dwarf male, plucking cautious courtship rhythms between falling raindrops."
+      "A colossal wheel of 24-karat golden silk swaying in the Southwest Monsoon. At the high hub hangs the giant striped female; near the upper frame waits the tiny crimson dwarf male, plucking cautious courtship rhythms between falling raindrops.",
+    posterAlt:
+      "Nephila pilipes, a large black-and-yellow striped giant golden orb-weaver hanging in a rain-beaded golden silk web in a misty forest"
   }
 ];
 
